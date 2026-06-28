@@ -1,0 +1,10 @@
+<div class="d-flex justify-content-between align-items-center mb-3"><h2>Contacts</h2><a class="btn btn-primary" href="/contacts/new">Add</a></div>
+<form class="row g-2 mb-3" method="get">
+  <div class="col-md-4"><input class="form-control" name="search" value="<%= query.search || '' %>" placeholder="Search contacts" /></div>
+  <div class="col-md-2"><select class="form-select" name="status"><option value="">All</option><option value="active" <%= query.status === 'active' ? 'selected' : '' %>>Active</option><option value="cold" <%= query.status === 'cold' ? 'selected' : '' %>>Cold</option></select></div>
+  <div class="col-md-2"><select class="form-select" name="favorite"><option value="">Any</option><option value="true" <%= query.favorite === 'true' ? 'selected' : '' %>>Favorites</option></select></div>
+  <div class="col-md-2"><select class="form-select" name="sort"><option value="createdAt" <%= query.sort === 'createdAt' ? 'selected' : '' %>>Newest</option><option value="relationshipScore" <%= query.sort === 'relationshipScore' ? 'selected' : '' %>>Score</option></select></div>
+  <div class="col-md-2"><button class="btn btn-outline-secondary">Filter</button></div>
+</form>
+<table class="table table-striped"><thead><tr><th>Name</th><th>Company</th><th>Score</th><th>Actions</th></tr></thead><tbody><% contacts.forEach(c => { %><tr><td><%= c.firstName %> <%= c.lastName %></td><td><%= c.company || '—' %></td><td><%= c.relationshipScore %></td><td><a href="/contacts/<%= c._id %>" class="btn btn-sm btn-outline-primary">View</a></td></tr><% }) %></tbody></table>
+<% if (page > 1 || pages > 1) { %><nav><ul class="pagination"><% for (let i=1;i<=pages;i++) { %><li class="page-item <%= i===page ? 'active' : '' %>"><a class="page-link" href="/contacts?page=<%= i %>"><%= i %></a></li><% } %></ul></nav><% } %>

@@ -1,0 +1,12 @@
+const express = require('express');
+const router = express.Router();
+const auth = require('../middleware/auth');
+const interactionController = require('../controllers/interactionController');
+router.get('/', auth, interactionController.index);
+router.get('/new', auth, interactionController.new);
+router.post('/', auth, interactionController.create);
+router.get('/:id', auth, interactionController.show);
+router.get('/:id/edit', auth, interactionController.edit);
+router.put('/:id', auth, interactionController.update);
+router.delete('/:id', auth, interactionController.destroy);
+module.exports = router;

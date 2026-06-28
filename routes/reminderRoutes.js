@@ -1,0 +1,11 @@
+const express = require('express');
+const router = express.Router();
+const auth = require('../middleware/auth');
+const reminderController = require('../controllers/reminderController');
+router.get('/', auth, reminderController.index);
+router.get('/new', auth, reminderController.new);
+router.post('/', auth, reminderController.create);
+router.get('/:id/edit', auth, reminderController.edit);
+router.put('/:id', auth, reminderController.update);
+router.delete('/:id', auth, reminderController.destroy);
+module.exports = router;

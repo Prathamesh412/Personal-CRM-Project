@@ -1,0 +1,14 @@
+const express = require('express');
+const router = express.Router();
+const auth = require('../middleware/auth');
+const { upload } = require('../middleware/upload');
+const contactController = require('../controllers/contactController');
+router.get('/', auth, contactController.index);
+router.get('/new', auth, contactController.new);
+router.post('/', auth, contactController.create);
+router.post('/:id/upload', auth, upload.single('attachment'), contactController.uploadAttachment);
+router.get('/:id', auth, contactController.show);
+router.get('/:id/edit', auth, contactController.edit);
+router.put('/:id', auth, contactController.update);
+router.delete('/:id', auth, contactController.destroy);
+module.exports = router;

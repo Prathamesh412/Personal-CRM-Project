@@ -1,0 +1,6 @@
+<div class="d-flex justify-content-between align-items-center mb-3"><h2>Calendar</h2><a class="btn btn-outline-primary" href="/calendar/ics">Download .ics</a></div>
+<ul class="list-group">
+  <% events.forEach(event => { %>
+    <li class="list-group-item"><strong><%= event.title %></strong> — <%= new Date(event.eventDate).toLocaleDateString() %></li>
+  <% }) %>
+</ul>

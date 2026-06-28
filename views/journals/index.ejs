@@ -1,0 +1,1 @@
+<div class="d-flex justify-content-between align-items-center mb-3"><h2>Journals</h2><a class="btn btn-primary" href="/journals/new">Add</a></div><ul class="list-group"><% journals.forEach(j => { %><li class="list-group-item"><a href="/journals/<%= j._id %>"><%= j.title %></a></li><% }) %></ul>

@@ -1,0 +1,12 @@
+const express = require('express');
+const router = express.Router();
+const auth = require('../middleware/auth');
+const meetingController = require('../controllers/meetingController');
+router.get('/', auth, meetingController.index);
+router.get('/new', auth, meetingController.new);
+router.post('/', auth, meetingController.create);
+router.get('/:id', auth, meetingController.show);
+router.get('/:id/edit', auth, meetingController.edit);
+router.put('/:id', auth, meetingController.update);
+router.delete('/:id', auth, meetingController.destroy);
+module.exports = router;
